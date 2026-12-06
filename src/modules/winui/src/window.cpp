@@ -130,12 +130,26 @@ static void SetWindowContent(UIWindow* ctrl, FrameworkElement content) {
 
 winrt::hstring ReadXamlFile(const std::wstring& filePath)
 {
+    // StorageFile::GetFileFromPathAsync only accepts absolute paths with
+    // backslashes, while luaL_checkFilename() returns the Lua string as-is
+    // (relative paths and forward slashes included).
+    std::wstring path = filePath;
+    std::replace(path.begin(), path.end(), L'/', L'\\');
+
+    DWORD length = GetFullPathNameW(path.c_str(), 0, nullptr, nullptr);
+    if (length > 0)
+    {
+        std::wstring fullPath(length, L'\0');
+        if (GetFullPathNameW(path.c_str(), length, fullPath.data(), nullptr) == length - 1)
+            path = fullPath.c_str();
+    }
+
     try
     {
         using namespace winrt::Windows::Storage;
         using namespace winrt::Windows::Storage::Streams;
 
-        auto file = StorageFile::GetFileFromPathAsync(filePath).get();
+        auto file = StorageFile::GetFileFromPathAsync(path).get();
         return FileIO::ReadTextAsync(file, UnicodeEncoding::Utf8).get();
     }
     catch (const winrt::hresult_error&)
@@ -711,6 +725,7 @@ LUA_PROPERTY_GET(Window, Widgets) {
 }
 
 LUA_PROPERTY_SET(Window, Content) {
+	lastError.reset();
 	const char* name = lua_objectname(L, 2);
 	bool isFile = name && strcmp(name, "File") == 0;
 	if (lua_type(L, 2) != LUA_TSTRING && !isFile) {
