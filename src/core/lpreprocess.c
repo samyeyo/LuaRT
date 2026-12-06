@@ -847,9 +847,9 @@ LUA_API char* preprocess_file(lua_State *L, const char* filename) {
 LUA_API int luaL_loadfilep(lua_State* L, const char* filename, const char* mode) {
     char* transformed = preprocess_file(L, filename);
     if (!transformed) {
-        lua_pushstring(L, filename);
-        lua_insert(L, -2);
-        lua_concat(L, 2);
+        const char *err = lua_tostring(L, -1);
+        lua_pushfstring(L, "%s: %s", filename, err ? err : "preprocessing failed");
+        lua_remove(L, -2);
         return LUA_ERRSYNTAX;
     }
     char chunkname[256];
