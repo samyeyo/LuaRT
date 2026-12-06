@@ -1,3 +1,48 @@
+## LuaRT v2.3.0 (Dec 6 2026)
+
+#### Highlights 
+- New `winui` module for building Windows interfaces with WinUI 3
+- Various bug fixes for the preprocessor, `rtc`/`wrtc`, `sys.COM`, and the `ui` module
+
+#### winui module
+- New: `winui` module to build Windows desktop interfaces with WinUI 3
+- New: `winui.Window` with declarative layout loaded from a XAML file (`Content`)
+- New: named widget access through the `window.Widgets.Name` proxy (and `window:Get(name)`)
+- New: wrappers for common WinUI controls, including `Button`, `TextBox`, `PasswordBox`, `NumberBox`, `AutoSuggestBox`, `CheckBox`, `RadioButton`, `ToggleSwitch`, `ToggleButton`, `SplitButton`, `ComboBox`, `ListView`, `GridView`, `TreeView`, `BreadcrumbBar`, `ItemsRepeater`, `StackPanel`, `ScrollViewer`, `Expander`, `SplitView`, `NavigationView`, `TextBlock`, `RichTextBlock`, `Image`, `MediaPlayerElement`, `ProgressBar`, `ProgressRing`, `InfoBar`, `InfoBadge`, `TeachingTip`, `Flyout`, `MenuFlyout`, `MenuFlyoutItem` and `WebView2`
+- New: Lua event handlers (`Click`, `TextChanged`, `SelectionChanged`, window events…), with the widget passed as the first argument
+- New: dynamic access to XAML properties that have no dedicated wrapper
+- New: asynchronous dialogs with `window:Dialog {}` on top of `ContentDialog`, usable with LuaRT tasks
+- New: `await winui.task` keeps the WinUI application alive and dispatches UI events to Lua
+- New: every `winui` window uses the LuaRT desktop icon by default
+- New: `winui` examples (`hello`, `counter`, `calculator`, `preferences`, `todo`, `media`)
+- Note: requires Windows 10 or later, the Windows App runtime 2.7+, and the WebView2 runtime installed for `WebView2`
+
+#### Preprocessor
+- Fixed: Lua files loaded with `require()` are now preprocessed (#264)
+- Fixed: Path truncation in error messages (#275)
+- Fixed: Missing script file error message is no longer truncated (`file.lua: cannot open file 'file.lua'`)
+
+#### rtc
+- Fixed: `wrtc` GUI front-end throws an error when generating an executable (#266)
+- Fixed: `wrtc` now takes the output filename into account
+- Updated: `wrtc` now displays the file being compiled and the output filename
+- Fixed: compiled executables now report the correct file and line numbers in error messages (debug info is no longer stripped)
+
+#### Examples
+- Fixed: `FluentUI` example now uses PowerShell/CIM instead of the removed `wmic` command
+- Fixed: `FluentUI` example no longer crashes when memory information cannot be retrieved
+
+#### sys module
+- Fixed: `sys.COM` error handling (#274)
+- Fixed: Negative enum constants from `COM` objects now return the correct value (#267)
+
+#### ui module
+- Fixed: `List:onSelect()` invalid with Lua 5.5 (#271)
+- Fixed: Wrong theme colors for `Groupbox`, `Radiobutton` and `Checkbox` (#265)
+- Fixed: `Edit:onChange()` event not firing correctly
+- Fixed: Window title bar not updating when the theme changes for the focused Window
+
+
 ## LuaRT v2.2.0 (Apr 21 2026)
 
 #### Highlights 
