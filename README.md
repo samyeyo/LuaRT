@@ -26,6 +26,7 @@ Lua multipurpose programming framework to develop Windows applications
 #### Lua for Windows, with batteries included
 - Multipurpose programming framework with optimized Lua runtime library for x86 and x64 Windows.
 - Build Windows desktop or console applications with Lua
+- Build modern WinUI 3 applications in Lua (Windows 10+)
 - Lightweight with no other dependencies
 - Develop in Lua, C programming knowledge is not needed
 - Batteries included : UTF8 strings, sockets, GUI, compression, audio, graphics, C FFI...
