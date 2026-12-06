@@ -1,1 +1,1 @@
-﻿ide.VERSION = [[2.2.0]]
+﻿ide.VERSION = [[2.3.0]]
