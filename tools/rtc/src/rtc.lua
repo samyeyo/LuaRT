@@ -133,16 +133,17 @@ end
 
 local function link_file(f, path)
 	local path = path or ""
+	local name = (path ~= "" and path.."/"..f.name or f.name)
 	local content = f:open():read()
-	local result, err = load(content, f.name)
+	local result, err = load(content, "@"..name)
 	if result == nil then
 		error(err)
 	end
 	local fname = sys.tempfile("luartc_file_")
 	fname:open("write", "binary")
-	fname:write(string.dump(result, true))
+	fname:write(string.dump(result, false))
 	fname:close()
-	z:write(fname, (path ~= "" and path.."/"..f.name or f.name))
+	z:write(fname, name)
 	fname:remove()
 end
 
