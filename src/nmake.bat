@@ -4,8 +4,8 @@ set dir=%cd%
 
 if "%1" == "setup" @(
     @cd core 
-    @nmake.bat ..\..\bin\lua54.dll
-    @nmake.bat ..\..\lib\lua54-static.lib
+    @nmake.bat ..\..\bin\lua55.dll
+    @nmake.bat ..\..\lib\lua55-static.lib
     @cd ..\modules
     @nmake.bat %1
     @cd ..\core
