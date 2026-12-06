@@ -1,4 +1,4 @@
-﻿local VERSION = '2.2.0'
+﻿local VERSION = '2.3.0'
 
 --[[
     | LuaRT - A Windows programming framework for Lua
