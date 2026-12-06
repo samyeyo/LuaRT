@@ -1,0 +1,1 @@
+#define WINUI_ICON 101

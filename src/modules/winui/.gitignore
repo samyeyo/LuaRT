@@ -1,0 +1,8 @@
+packages/**
+*.obj   
+*.exe   
+*.dll
+*.pdb
+*.pch
+*.exp
+*.lib

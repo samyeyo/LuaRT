@@ -1,0 +1,7 @@
+#include <windows.h>
+#include "resource.h"
+
+// Default window icon, shared with the LuaRT runtime (src/core/resources/desktop.ico)
+WINUI_ICON ICON "..\\..\\core\\resources\\desktop.ico"
+
+1 24 "manifest.xml"
