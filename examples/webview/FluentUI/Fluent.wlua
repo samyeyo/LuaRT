@@ -15,15 +15,23 @@ win.bgcolor = 0xFFFFFF
 local wv = ui.Webview(win, 0, 46)
 wv.align = "all"
 
-local ram = ".."
+local ram = "N/A"
 
-sys.Pipe("wmic computersystem get TotalPhysicalMemory"):read(2000).after = function(result)
-    ram = result and math.floor(result:match("(%d+)")/1000000000) or "N/A"
-    wv:postmessage('{ "id": "memorysize", "text": "'..ram.." Gb"..'"}', true)
+local function postmemory()
+    wv:postmessage('{ "id": "memorysize", "text": "'..ram..'"}', true)
+end
+
+local pipe = sys.Pipe('powershell -NoProfile -Command "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory"')
+if pipe then
+    pipe:read(10000).after = function(result)
+        local bytes = result and result:match("(%d+)")
+        ram = bytes and math.floor(tonumber(bytes) / 1000000000).." Gb" or "N/A"
+        postmemory()
+    end
 end
 
 function wv:onLoaded()
-    wv:postmessage('{ "id": "memorysize", "text": "'..ram.." Gb"..'"}', true)
+    postmemory()
     wv:postmessage('{ "id": "cpuname", "text": "${sys.registry.read("HKEY_LOCAL_MACHINE", "Hardware\\Description\\System\\CentralProcessor\\0", "ProcessorNameString")}" }', true)
     wv:postmessage(' {"show": true}')
     wv:postmessage('{ "id": "graphic", "text": "${sys.registry.read("HKEY_LOCAL_MACHINE", "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\WinSAT", "PrimaryAdapterString") or "Not available"}" }', true)
