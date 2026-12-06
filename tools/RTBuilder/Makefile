@@ -67,6 +67,7 @@ clean:
 	@-$(RM) widgets/webview.dll >nul 2>&1 
 	@-$(RM) widgets/canvas.dll >nul 2>&1 
 	@-$(RM) lua55.dll >nul 2>&1 
+	@-$(RM) tracker.dll >nul 2>&1 
 	@cd tracker
 	@nmake.bat clean >nul 2>&1
 	@cd ..
