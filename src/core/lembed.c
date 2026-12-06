@@ -178,6 +178,36 @@ static int searcher_embedded_Lua (lua_State *L) {
 
 extern BOOL make_path(wchar_t *folder);
 
+/* Extracts one embedded file to the unique temporary folder. */
+static void extract_embedded_file(lua_State *L, const char *filename) {
+  lua_pushwstring(L, uniquePath);
+  lua_pushfstring(L, "/%s", filename);
+  lua_concat(L, 2);
+  wchar_t *tmp = lua_towstring(L, -1);
+  make_path(tmp);
+  zip_entry_fread(fs.zip, lua_tostring(L, -1));
+  free(tmp);
+  lua_pop(L, 1);
+}
+
+/* A module may load DLLs from its own folder at run time, so every file of the embedded module folder
+   is extracted, not only the dependencies listed in its import table. */
+static void extract_module_folder(lua_State *L, const char *modpath) {
+  size_t modlen = strlen(modpath);
+  ssize_t total = zip_entries_total(fs.zip);
+
+  for (ssize_t i = 0; i < total; i++) {
+    if (zip_entry_openbyindex(fs.zip, (size_t)i) != 0)
+      continue;
+    const char *entry = zip_entry_name(fs.zip);
+    if (entry && !zip_entry_isdir(fs.zip) &&
+        _strnicmp(entry, modpath, modlen) == 0 &&
+        (entry[modlen] == '/' || entry[modlen] == '\\'))
+      extract_embedded_file(L, entry);
+    zip_entry_close(fs.zip);
+  }
+}
+
 static char* get_directory(const char* filepath) {
   const char* last_sep = strrchr(filepath, '/');
   if (!last_sep)
@@ -231,6 +261,7 @@ found:
                 }
                 importDescriptor++;
             }
+          extract_module_folder(L, modpath);
           FreeLibrary(hm);
           if ( (hm = LoadLibraryW(tmp)) ) {
             char funcname[MAX_PATH];
